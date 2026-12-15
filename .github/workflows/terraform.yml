@@ -1,0 +1,35 @@
+name: Terraform ECR Infrastructure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    name: Terraform Validation
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: ./terraform
+
+    steps:
+      # Step 1: Download repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Install Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.13.0"
+
+      # Step 3: Initialize Terraform
+      - name: Terraform Init
+        run: terraform init -backend=false
+
+      # Step 4: Validate Terraform configuration
+      - name: Terraform Validate
+        run: terraform validate
